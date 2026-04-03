@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>StockVision 2026</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <!-- MapLibre GL -->
+  <link href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css" rel="stylesheet"/>
+
+  
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+<link rel="stylesheet" href="./lib/mapLibre/dist/maplibre-gl.css" />	
+	<link rel="stylesheet" href="index.css" />	
+
+	<script src="./lib/axios@1.13.min.js"></script>
+	<script src="./lib/chart@4.2.0.umd.min.js"></script>
+	<script src="./lib/mapLibre/dist/maplibre-gl.js"></script>
+	<script src="./lib/myAxios.js"></script>
+	<script src="./lib/myChart.js"></script>
+	<script src="./lib/myMapLibre.js"></script>
+	<script defer src="index.js"> </script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg sv-navbar sticky-top">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <span class="brand-icon"><i class="bi bi-graph-up-arrow"></i></span>
+      <span class="brand-name">Alpha<span class="brand-accent">Vantage</span></span>
+      <span class="brand-year">2026</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <i class="bi bi-list text-white fs-4"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-2 align-items-lg-center">
+        <li class="nav-item"><a class="nav-link nav-pill active" href="#sec-search"><i class="bi bi-search me-1"></i>Ricerca</a></li>
+        <li class="nav-item"><a class="nav-link nav-pill " href="#sec-quote"><i class="bi bi-activity me-1"></i>Quote</a></li>
+        <li class="nav-item"><a class="nav-link nav-pill" href="#sec-chart"><i class="bi bi-bar-chart-line me-1"></i>Grafico</a></li>
+        <li class="nav-item"><a class="nav-link nav-pill" href="#sec-map"><i class="bi bi-map me-1"></i>Mappa</a></li>
+        
+       
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<section class="sv-hero">
+  <div class="hero-grid-lines"></div>
+  <div class="container-fluid px-4 py-5">
+    <div class="row align-items-center">
+      <div class="col-lg-6">
+        <p class="hero-tag"><i class="bi bi-lightning-charge-fill me-1"></i>Mercati in tempo reale simulato</p>
+        <h1 class="hero-title">ALPHA<br/><span class="text-accent">Vantage</span></h1>
+        <p class="hero-sub">Dati borsistici, grafici e geolocalizzazione aziendale </p>
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="#sec-search" class="btn-sv-ghost"><i class="bi bi-search me-1"></i>Cerca aziende</a>
+        </div>
+      </div>
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="hero-ticker-wrap">
+          <div class="ticker-strip" id="heroTicker"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="sv-kpi py-4">
+  <div class="container-fluid px-4">
+    <div class="row g-3" id="kpiRow">
+  
+    </div>
+  </div>
+</section>
+
+
+<section class="sv-section sv-section-alt" id="sec-search">
+  <div class="container-fluid px-4">
+    <div class="section-header">
+      <h2 class="section-title"><i class="bi bi-search"></i> Ricerca Azienda</h2>
+      <p class="section-sub">Cerca aziende per nome o simbolo </p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="sv-card">
+          <div class="sv-card-body">
+            <div class="search-box-wrap">
+              <i class="bi bi-search search-icon"></i>
+              <input type="text" class="sv-search-input" id="searchInput" placeholder="Es. IBM, Sony, Microsoft..." autocomplete="off"/>
+              <button class="search-clear-btn d-none" id="btnClearSearch"><i class="bi bi-x-lg"></i></button>
+            </div>
+            <div id="searchResults" class="mt-4"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="sv-section" id="sec-quote">
+  <div class="container-fluid px-4">
+    <div class="section-header">
+      <h2 class="section-title"><i class="bi bi-activity"></i> Quotazione di Borsa</h2>
+      <p class="section-sub">Seleziona un'azienda dalla barra di ricerca per visualizzare i dati di mercato odierni</p>
+    </div>
+
+    
+
+      <!-- Quote Table -->
+      
+        <div class="sv-card h-100">
+          <div class="sv-card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi "></i>Dati di Mercato</span>
+            <span class="badge-symbol" id="quoteSymbolBadge">—</span>
+          </div>
+          <div class="sv-card-body">
+            <div id="quoteEmpty" class="empty-state">
+              <i class="bi bi-bar-chart"></i>
+              <p>Nessun dato selezionato</p>
+            </div>
+            <div id="quoteData" class="d-none">
+              <div class="row g-3" id="quoteGrid">
+               
+              </div>
+            </div>
+          </div>
+        </div>
+     
+    
+  </div>
+</section>
+
+<!--  CHART SECTION  -->
+<section class="sv-section sv-section-alt" id="sec-chart">
+  <div class="container-fluid px-4">
+    <div class="section-header">
+      <h2 class="section-title"><i class="bi bi-bar-chart-line"></i> Andamento Storico</h2>
+      <p class="section-sub">Visualizza l'andamento mensile dei prezzi di chiusura</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Controls -->
+      <div class="col-md-4 col-lg-3">
+        <div class="sv-card h-100">
+          <div class="sv-card-header"><i class="bi bi-sliders me-2"></i>Opzioni Grafico</div>
+          <div class="sv-card-body d-flex flex-column gap-3">
+
+           
+
+            <div>
+              <label class="form-label sv-label">Tipo Grafico</label>
+              <div class="chart-type-btns d-flex gap-2 flex-wrap" id="chartTypeBtns">
+                <button class="chart-type-btn active" data-type="bar"><i class="bi bi-bar-chart-fill"></i>Bar</button>
+                <button class="chart-type-btn" data-type="line"><i class="bi bi-graph-up"></i>Line</button>
+                <button class="chart-type-btn" data-type="pie"><i class="bi bi-pie-chart-fill"></i>Pie</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label sv-label">Periodo</label>
+              <select class="form-select sv-select" id="chartPeriod">
+                <option value="6">Ultimi 6 mesi</option>
+                <option value="12" selected>Ultimo anno</option>
+                <option value="24">Ultimi 2 anni</option>
+                <option value="60">Ultimi 5 anni</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label sv-label">Tipologia Prezzo</label>
+              <select class="form-select sv-select" id="chartField">
+                <option value="4. close">Chiusura</option>
+                <option value="2. high">Massimo</option>
+                <option value="3. low">Minimo</option>
+                <option value="1. open">Apertura</option>
+              </select>
+            </div>
+
+            <button class="btn-sv-primary" id="btnDrawChart">
+              <i class="bi bi-play-fill me-1"></i>Genera Grafico
+            </button>
+            <button class="btn-sv-primary" id="btnSaveChart">
+              <i class="bi bi-download me-1"></i>Salva Immagine
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chart Canvas -->
+      <div class="col-md-8 col-lg-9">
+        <div class="sv-card h-100">
+          <div class="sv-card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-graph-up-arrow me-2"></i><span id="chartTitle">Seleziona un'azienda</span></span>
+            <span class="badge-symbol" id="chartSymbolBadge">—</span>
+          </div>
+          <div class="sv-card-body chart-container-wrap">
+            <div id="chartEmpty" class="empty-state">
+              <i class="bi bi-graph-up"></i>
+              <p>Seleziona un'azienda dalla barra di ricerca e premi "Genera Grafico"</p>
+            </div>
+            <div id="chartWrap" class="d-none chart-canvas-wrap">
+              <canvas id="mainChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  MAP  -->
+<section class="sv-section" id="sec-map">
+  <div class="container-fluid px-4">
+    <div class="section-header">
+      <h2 class="section-title"><i class="bi bi-geo-alt"></i> Scheda Azienda & Mappa</h2>
+      <p class="section-sub">Informazioni aziendali e sede geografica</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Company Info -->
+      <div class="col-md-5 col-lg-4">
+        <div class="sv-card h-100">
+          <div class="sv-card-header"><i class="bi bi-info-circle me-2"></i>Panoramica Aziendale</div>
+          <div class="sv-card-body" id="overviewPanel">
+            <div class="empty-state">
+              <i class="bi bi-building"></i>
+              <p>Seleziona un'azienda dalla barra di ricerca</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+      <div class="col-md-7 col-lg-8">
+        <div class="sv-card h-100">
+          <div class="sv-card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-map me-2"></i>Sede Aziendale</span>
+            <div class="d-flex gap-2">
+              <button class="map-style-btn active" data-style="streets" title="Streets"><i class="bi bi-map"></i></button>
+              <button class="map-style-btn" data-style="satellite" title="Satellite"><i class="bi bi-globe2"></i></button>
+              <button class="map-style-btn" data-style="dark" title="Dark"><i class="bi bi-moon-stars"></i></button>
+              <button class="map-style-btn" data-style="topo" title="Topo"><i class="bi bi-layers"></i></button>
+            </div>
+          </div>
+          <div class="sv-card-body p-0" style="height:420px">
+            <div id="mapContainer" style="width:100%;height:100%;border-radius:0 0 16px 16px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!--  FOOTER  -->
+<footer class="sv-footer">
+  <div class="container-fluid px-4 py-4 text-center">
+    <p class="mb-1"><span class="brand-name">ALPHA<span class="brand-accent">Vantage</span></span> <span class="brand-year">2026</span></p>
+    
+  </div>
+</footer>
+
+
+</body>
+</html>
