@@ -13,14 +13,14 @@ L’applicazione consente all’utente di cercare aziende, visualizzare dati fin
 
 ## Funzionalità principali
 
-### 🔍 Ricerca aziende
+###  Ricerca aziende
 
 * Ricerca incrementale tramite input testuale
 * Visualizzazione risultati dinamica
 
 ---
 
-### 📊 Quotazioni giornaliere
+###  Quotazioni giornaliere
 
 * Visualizzazione dei dati finanziari tramite GLOBAL_QUOTE
 * Informazioni mostrate:
@@ -34,7 +34,7 @@ L’applicazione consente all’utente di cercare aziende, visualizzare dati fin
 
 ---
 
-### 📈 Grafici storici
+###  Grafici storici
 
 * Visualizzazione dati storici tramite TIME_SERIES_MONTHLY
 * Possibilità di selezionare:
@@ -52,7 +52,7 @@ L’applicazione consente all’utente di cercare aziende, visualizzare dati fin
 
 ---
 
-### 🗺️ Mappa aziendale
+###  Mappa aziendale
 
 * Geolocalizzazione della sede aziendale tramite campo Address (OVERVIEW)
 * Visualizzazione su mappa interattiva
@@ -66,7 +66,7 @@ L’applicazione consente all’utente di cercare aziende, visualizzare dati fin
 
 ---
 
-### 🏢 Informazioni azienda
+###  Informazioni azienda
 
 * Visualizzazione dati tramite servizio OVERVIEW:
 
@@ -77,18 +77,6 @@ L’applicazione consente all’utente di cercare aziende, visualizzare dati fin
 
 ---
 
-### 💾 Gestione dati locale
-
-* Utilizzo di json-server per simulare le API
-* Dati salvati in locale per:
-
-  * SYMBOL_SEARCH
-  * GLOBAL_QUOTE
-  * OVERVIEW
-  * TIME_SERIES_MONTHLY
-* Riduzione delle chiamate verso Alpha Vantage
-
----
 
 ## Note
 
